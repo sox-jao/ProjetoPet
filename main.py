@@ -1,4 +1,5 @@
 import Clientes
+import Animais 
 def separador():
     print(50*'-')
 
@@ -49,7 +50,48 @@ while True:
                 separador()
                 
     elif OpcaoMenuPrincipal == '2': 
-        print('Área em desenvolvimento!')
+
+        animais = []
+
+        while True:
+            separador()
+            print('####----Gerenciar Animais----####')
+            print(
+            '1- Cadastrar novo Animal.' 
+            '\n2- Lista Animais.' 
+            '\n3- Quantidade de Animais cadastrados.' 
+            '\n0- Voltar ao menu inicial.'
+            )
+            separador()
+
+            OpcaoMenuAnimais = input('Digite a opção: ').strip()
+            separador()
+            if OpcaoMenuAnimais == '1':
+                    registro = Animais.cadastroAnimais()
+                    if registro:
+                            animais.append(registro)
+                    separador()
+                        
+            elif OpcaoMenuAnimais == '2':
+                    Animais.listarAnimais(animais)
+                    separador()
+
+            elif OpcaoMenuAnimais == '3':
+                    Animais.contarAnimais(animais)
+                    separador()
+                        
+            elif OpcaoMenuAnimais == '0': 
+                    print('Voltando!')
+                    separador()
+                    break
+
+            else:
+                    print('Opcão inválida!')
+                    print('Digite uma opção válida!')
+                    separador()
+
+
+
     elif OpcaoMenuPrincipal == '3':
         print('Área em desenvolvimento!')
     elif OpcaoMenuPrincipal == '0':
