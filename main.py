@@ -4,6 +4,8 @@ def separador():
     print(f'\n{50*'-'}\n')
 
 clientes = Clientes.carregarClientes()
+animais = []
+
 while True:
     print('####----SISTEMA PETSHOP----####')
     print('1- Gerenciar clientes.' \
@@ -65,8 +67,6 @@ while True:
                 
     elif OpcaoMenuPrincipal == '2': 
 
-        animais = []
-
         while True:
             separador()
             print('####----Gerenciar Animais----####')
@@ -74,6 +74,8 @@ while True:
             '1- Cadastrar novo Animal.' 
             '\n2- Lista Animais.' 
             '\n3- Quantidade de Animais cadastrados.' 
+            '\n4- Atualizar Animal.'
+            '\n5- Excluir Animal.'
             '\n0- Voltar ao menu inicial.'
             )
             separador()
