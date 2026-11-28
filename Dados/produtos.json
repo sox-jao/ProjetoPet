@@ -1,0 +1,34 @@
+[
+    {
+        "IDProduto": 1,
+        "NomeProduto": "Shampoo",
+        "CategoriaProduto": "Higiene",
+        "ValorProduto": 22.0,
+        "EstoqueAtual": 40,
+        "EstoqueMinimo": 12
+    },
+    {
+        "IDProduto": 2,
+        "NomeProduto": "Coleira",
+        "CategoriaProduto": "Acessorio",
+        "ValorProduto": 12.0,
+        "EstoqueAtual": 15,
+        "EstoqueMinimo": 5
+    },
+    {
+        "IDProduto": 3,
+        "NomeProduto": "Ração",
+        "CategoriaProduto": "Alimento",
+        "ValorProduto": 210.0,
+        "EstoqueAtual": 20,
+        "EstoqueMinimo": 5
+    },
+    {
+        "IDProduto": 4,
+        "NomeProduto": "Ração de gato",
+        "CategoriaProduto": "Alimento",
+        "ValorProduto": 210.0,
+        "EstoqueAtual": 20,
+        "EstoqueMinimo": 12
+    }
+]

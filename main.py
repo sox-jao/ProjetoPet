@@ -1,14 +1,35 @@
 import Clientes
-def separador():
-    print(f'\n{50*'-'}\n')
+import Produtos
+import json
 
-clientes = Clientes.carregarClientes()
+def separador():
+    print(f"\n{50*'-'}\n")
+
+try:
+    clientes = Clientes.carregarClientes('Dados/clientes.json')
+
+except json.JSONDecodeError:
+    clientes = None
+    print('AVISO: Arquivo de clientes vazio ou corrompido!')
+    print('O gerenciamente de clientes ficará indiponível!')
+    separador()
+
+try:
+    produtos = Produtos.carregarProdutos('Dados/produtos.json')
+
+except json.JSONDecodeError:
+    produtos = None
+    print('AVISO: Arquivo de produtos vazio ou corrompido!')
+    print('O gerenciamento de produtos ficará indisponível!')
+
 while True:
     print('####----SISTEMA PETSHOP----####')
-    print('1- Gerenciar clientes.' \
-    '\n2- Gerenciar animais.' \
-    '\n3- Gerenciar produtos.' \
-    '\n0- Sair.')
+    print(
+        '1- Gerenciar clientes.' 
+        '\n2- Gerenciar animais.' 
+        '\n3- Gerenciar produtos.' 
+        '\n0- Sair.'
+    )
     
     separador()
     
@@ -17,57 +38,115 @@ while True:
     separador()
 
     if OpcaoMenuPrincipal == '1':
-        while True:
-            print('####----Gerenciar Clientes----####')
-            print('1- Cadastrar novo cliente.' \
-            '\n2- Listar clientes.' \
-            '\n3- Quantidade de clientes cadastrados.' \
-            '\n4- Atualizar Cliente.' \
-            '\n5- Excluir cliente.'
-            '\n0- Voltar ao menu inicial.')
-            separador()
-            
-            OpcaoMenuCliente = input('Digite a opção: ')
-            separador()
-            
-            if OpcaoMenuCliente == '1':
-                cliente = Clientes.registrarCliente()
-                clientes.append(cliente)
-                Clientes.salvarClientes(clientes)
-                print('Cliente registrado com sucesso!')
-                separador()
-            
-            elif OpcaoMenuCliente == '2':
-                Clientes.listarClientes(clientes)
-                separador()
+        if clientes is None:
+            print('Não está disponível!\nVerifique o arquivo Dados/clientes.json!') 
+            separador()   
 
-            elif OpcaoMenuCliente == '3':
-                Clientes.contarClientes(clientes)
-                separador()
-
-            elif OpcaoMenuCliente == '4':
-                Clientes.atualizarClientes(clientes)
-                separador()
-
-            elif OpcaoMenuCliente == '5':
-                Clientes.deletarCliente(clientes)
+        else:
+            while True:
+                print('####----Gerenciar Clientes----####')
+                print(
+                    '1- Cadastrar novo cliente.' 
+                    '\n2- Listar clientes.' 
+                    '\n3- Quantidade de clientes cadastrados.' 
+                    '\n4- Alterar Cliente.' 
+                    '\n5- Excluir cliente.'
+                    '\n0- Voltar ao menu inicial.'
+                )
                 separador()
                 
-            elif OpcaoMenuCliente == '0': 
-                print('Voltando!')
+                OpcaoMenuCliente = input('Digite a opção: ')
                 separador()
-                break
-            
-            else:
-                print('Opcão inválida!')
-                separador()
+                
+                if OpcaoMenuCliente == '1':
+                    cliente = Clientes.registrarCliente(clientes)
+                    clientes.append(cliente)
+                    Clientes.salvarClientes(clientes, 'Dados/clientes.json')
+                    separador()
+                
+                elif OpcaoMenuCliente == '2':
+                    Clientes.listarClientes(clientes)
+                    separador()
+
+                elif OpcaoMenuCliente == '3':
+                    Clientes.contarClientes(clientes)
+                    separador()
+
+                elif OpcaoMenuCliente == '4':
+                    Clientes.atualizarClientes(clientes, 'Dados/clientes.json')
+                    separador()
+
+                elif OpcaoMenuCliente == '5':
+                    Clientes.deletarCliente(clientes, 'Dados/clientes.json')
+                    separador()
+                    
+                elif OpcaoMenuCliente == '0': 
+                    print('Voltando!')
+                    separador()
+                    break
+                
+                else:
+                    print('Opcão inválida!')
+                    separador()
                 
     elif OpcaoMenuPrincipal == '2': 
         print('Área em desenvolvimento!')
+  
     elif OpcaoMenuPrincipal == '3':
-        print('Área em desenvolvimento!')
+            if produtos is None:
+                print('Não está disponível!\nVerifique o arquivo Dados/produtos.json!')
+                separador()
+            
+            else:
+                while True:
+                    print('####----Gerenciar Produtos----####')
+                    print(
+                        '1- Cadastrar novo produto.'
+                        '\n2- Listar produtos.'
+                        '\n3- Quantidade de Prdutos cadastrados.'
+                        '\n4- Alterar produto.'
+                        '\n0- Voltar ao menu inicial.'
+                    )
+                    separador()
+
+                    OpcaoMenuProduto = input('Digite a opção: ')
+                
+                    separador()
+
+                    if OpcaoMenuProduto == '1':
+                        produto = Produtos.registrarProduto(produtos)
+                        produtos.append(produto)
+                        Produtos.salvarProduto(produtos, 'Dados/produtos.json')
+                        separador()
+
+
+                    elif OpcaoMenuProduto == '2':
+                        Produtos.listarProdutos(produtos)
+                        separador()    
+
+                    elif OpcaoMenuProduto == '3':
+                        Produtos.contarProdutos(produtos)
+                        separador()
+        
+                    elif OpcaoMenuProduto == '4':
+                        Produtos.atualizarProduto(produtos, 'Dados/produtos.json')
+                        separador()
+        
+                    elif OpcaoMenuProduto == '0':
+                        print('Voltando!')
+                        separador()
+                        break
+
+                    else:
+                        print('Opção inválida!')
+                        separador()
+        
+        
     elif OpcaoMenuPrincipal == '0':
         print('Encerrando progama!')
+        separador()
         break
+    
     else:
         print('Opção inválida!')
+        separador()

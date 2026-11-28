@@ -1,0 +1,17 @@
+[
+    {
+        "IDCliente": 1,
+        "NomeCliente": "Maryellem da Silva Souza Pires",
+        "TelefoneCliente": "11911111111"
+    },
+    {
+        "IDCliente": 3,
+        "NomeCliente": "Leandro Ailton",
+        "TelefoneCliente": "22222222222"
+    },
+    {
+        "IDCliente": 4,
+        "NomeCliente": "Bruna Sampaio",
+        "TelefoneCliente": "44444444444"
+    }
+]
