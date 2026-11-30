@@ -1,6 +1,7 @@
 import Clientes
 import Animais
 import Produtos
+import Relatorios
 import json
 
 def separador():
@@ -37,6 +38,7 @@ while True:
         '1- Gerenciar clientes.' 
         '\n2- Gerenciar animais.' 
         '\n3- Gerenciar produtos.' 
+        '\n4- Relatórios'
         '\n0- Sair.'
     )
     
@@ -208,7 +210,60 @@ while True:
                         print('Opção inválida!')
                         separador()
         
+
+    elif OpcaoMenuPrincipal == '4':
+        while True:
         
+            print(
+                '####----Relatórios----####'
+                '\n1- Relatório de faturamento por período.'
+                '\n2- Relatório de quantidade de vendas por período.'
+                '\n3- Relatório de produtos vendidos por período.'
+                '\n4- Relatório de estoque por período.'
+                '\n5- Relatório de histórico de movimentações por período'
+                '\n6- Relatório de histórico completo de movimentações'
+                '\n0- Voltar.'
+            )
+            
+            separador()
+
+            OpcaoMenuRelatorios = input('Digite a opção: ')
+
+            separador()
+
+            if OpcaoMenuRelatorios == '1':
+                Relatorios.relatorioFaturamento(movimentacoes) 
+                separador()    
+
+            elif OpcaoMenuRelatorios == '2':
+                 Relatorios.relatorioQuantidadeVendas(movimentacoes)
+                 separador()
+
+            elif OpcaoMenuRelatorios == '3':
+                 Relatorios.produtosVendidos(produtos, movimentacoes)
+                 separador()
+
+            elif OpcaoMenuRelatorios == '4':
+                Relatorios.relatorioEstoque(produtos)
+                separador()
+
+            elif OpcaoMenuRelatorios == '5':
+                Relatorios.relatorioHistorico(produtos, movimentacoes)
+                separador()
+
+            elif OpcaoMenuRelatorios == '6':
+                Relatorios.historicoTotal(produtos, movimentacoes)
+                separador()
+
+            elif OpcaoMenuRelatorios == '0':
+                 print('Voltando')
+                 separador()
+                 break
+
+            else:
+                 print('opção inválida!')
+                 separador()
+                  
     elif OpcaoMenuPrincipal == '0':
         print('Encerrando progama!')
         separador()
