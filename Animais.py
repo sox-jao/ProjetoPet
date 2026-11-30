@@ -1,6 +1,6 @@
-from dataclasses import dataclass
-import random
-import re 
+from dataclasses import dataclass, asdict
+import json
+import Clientes
 
 # Separador de linhas
 def separador():
@@ -9,21 +9,53 @@ def separador():
 # Registro de animais
 @dataclass
 class RegistroAnimais:
+    IDAnimal: int = 0
     NomeAnimal: str = ''
     EspecieAnimal: str = ''
     IdadeAnimal: str = ''
-    IndiceAnimal: int = 0
+    IDCliente: int = 0
 
 ###########################################
 # Cadastro de animais
-def cadastroAnimais(lista):
+def cadastroAnimais(listaAnimais, listaClientes):
+
+    if len(listaClientes) == 0: 
+        print('Nenhum cliente cadastrado! Primeiro cadastre um cliente antes de registrar um animal')
+        return
+
     registro = RegistroAnimais()
-    # registro.IndiceAnimal = gerarIdAnimal(lista)  # Atribui o ID gerado
+    registro.IDAnimal = encontrarIDAnimal(listaAnimais)
+#escolher dono do animal
+    print('Escolha o dono do animal: ')
+    Clientes.listarClientes(listaClientes)
+    separador()    
+    while True:
+        escolha = input('Digite o numero do cliente/dono do animal (ou 0 para voltar): ')
+        if escolha == 0:
+            print('Voltando!')
+            return
+        elif escolha.isdigit():
+            i = int(escolha) - 1
+            if 0 <= i < len(listaClientes):
+                registro.IDCliente = listaClientes[i].IDClientes
+                print(f'Dono selecionado: {listaClientes[i].nomeCliente}')
+                separador()
+                break
+            else: 
+                print('Cliente não encontrado! Digite um numero valido da lista. ')
+        elif escolha == '':
+            print('Este campo não deve ficar vazio!')
+        else: 
+            print('Digite apenas numeros!')
+
+
+
+    print
     while True:
         #cadastro nome do animal
-        nome = input('Digite o nome do animal, ou "Voltar" para retornar ao menu: ').strip().lower()
+        nome = input('Digite o nome do animal, ou "0" para retornar ao menu: ').strip().lower()
 
-        if nome =='voltar':
+        if nome == 0:
             print('Voltando!')
             return
         elif nome:
@@ -49,25 +81,41 @@ def cadastroAnimais(lista):
             break
         else: 
             print('Digite apenas numeros!')
-    print('Animal registrado com sucesso!')
-    salvarAnimais()
+    print(f'Animal {registro.NomeAnimal} registrado com sucesso! ID:{registro.IDAnimal}')
     return registro
 
 ###########################################
 
-# def gerarIdAnimal(lista):
+def encontrarIDAnimal(lista):
+    maiorID = 0
+    for animal in lista:
+        if animal.IDAnimal > maiorID:
+            maiorID - animal.IDAnimal
+    return maiorID + 1
 
         
 ###########################################
 # Listar animais
-def listarAnimais(lista):
-    if len(lista) == 0:
+def listarAnimais(listaAnimais, listaClientes):
+    if len(listaAnimais) == 0:
         print('Sem animais cadastrados!')
     else:
-        for i in range(len(lista)):
-            print(f'Animal {i + 1}. Nome: {lista[i].NomeAnimal}')
-            print(f'Especie: {lista[i].EspecieAnimal}')
-            print(f'Idade: {lista[i].IdadeAnimal} anos')
+        for i in range(len(listaAnimais)):
+            animal = listaAnimais[i]
+
+            nomeDono = 'Dono não encontrado'
+            if listaClientes is not None:
+                for cliente in listaClientes:
+                    if cliente.iDClientes == animal.IDCliente:
+                        nomeDono = cliente.NomeCliente
+                        break
+
+
+        print(
+            f'Animal {i + 1}. Nome: {listaAnimais[i].NomeAnimal}'
+            f'Especie: {listaAnimais[i].EspecieAnimal}'
+            f'Idade: {listaAnimais[i].IdadeAnimal} anos'
+        )
 
 ###########################################
 # Contar animais
@@ -77,38 +125,38 @@ def contarAnimais(lista):
 
 ###########################################
 # Carregar e salvar animais
-def carregarAnimais():
-    animais = []
-    arquivo = open('Dados/animais.txt', 'a')
-    arquivo.close()
-
-    arquivo = open('Dados/animais.txt', 'r')
-
-    for linha in arquivo:
-        if linha.strip():
-            dados = linha.strip().split(';')
-            registro = RegistroAnimais(int(dados[0],dados[1], dados[2]))
-            animais.append(registro)
-    arquivo.close()
-    return animais
-
+def carregarAnimais(lista, arquivo):
+    try:
+        with open(lista, 'r', encoding = 'utf-8') as arquivo:
+            dados = json.load(arquivo)
+            return [RegistroAnimais(**p) for p in dados]
+    
+    except FileNotFoundError:
+        print('Arquivo animais.json não encontrado! Iniciando com uma lista vazia.')
+        separador()
+        return []
+    
+    except json.JSONDecodeError as erro:
+        print(f'Erro ao interpretar o JSON: {erro}')
+        separador()
+        raise
+                      
 ###########################################
 # Carregar e salvar animais
-def salvarAnimais(lista):
-    arquivo = open('Dados/animais.txt', 'w')
-
-    for animal in lista:
-        arquivo.write(f'{animal.NomeAnimal};{animal.EspecieAnimal};{animal.IdadeAnimal}\n')
-    arquivo.close()
+def salvarAnimais(lista, arquivo):
+    with open(arquivo, 'w', encoding='utf-8') as arquivo:
+        json.dump([asdict(animais) for animais in lista], arquivo, ensure_ascii=False, indent=4)
 
 ###########################################
 # Deletar animal
-def deletarAnimal(lista):
+def deletarAnimal(listaAnimais, listaClientes, arquivo):
     
-    if len(lista) == 0:
+    if len(listaAnimais) == 0:
         print('Sem animais cadastrados.')
         return
-    listarAnimais(lista)
+    listarAnimais(listaAnimais, listaClientes)
+    separador()
+    
 
     while True:
         indice = input('Digite o codigo(Id) do Animal que deseja excluir: ')
@@ -116,13 +164,13 @@ def deletarAnimal(lista):
             indice = int(indice)
             posicao = -1
 
-            for i in range(len(lista)):
-                if lista[i].IndiceAnimal == indice:
+            for i in range(len(listaAnimais)):
+                if listaAnimais[i].IDAnimal == indice:
                     posicao = i
+                    break
 
             if posicao != -1:
-                
-                animalSelecionado = lista[posicao]
+                animalSelecionado = listaAnimais[posicao]
                 
                 separador()
                 while True:
@@ -138,8 +186,8 @@ def deletarAnimal(lista):
                     print('1- SIM\n2- NÃO, escolher outro Animal\n0- Voltar')
                     opcao = input('Digite a opção: ')
                     if opcao == '1':
-                        lista.pop(posicao)
-                        salvarAnimais(lista)
+                        listaAnimais.pop(posicao)
+                        salvarAnimais(listaAnimais, arquivo)
                         print(f'Animal {animalSelecionado.NomeAnimal} excluido com sucesso.')
                         return
                         
@@ -151,28 +199,27 @@ def deletarAnimal(lista):
                         return
 
                     else:
-                        print('Opção inválida. Digite um Animal válido.')
+                        print('Opção inválida. Digite um opção válida.')
             else:
                 print('ID invalido. Digite um ID válido.')
 
-        elif indice.strip() == '':
+        elif indice == '':
             print('Este campo não pode ficar vazio.')    
             print(50*'-')
         
         else:
             print('Digite apenas números.')
             print(50*'-')
-        salvarAnimais()
 
 ###########################################
 
-def atualizarAnimais(lista):
+def atualizarAnimais(listaAnimais, listaClientes, arquivo):
 
-    if len(lista) == 0:
+    if len(listaAnimais) == 0:
         print('Sem animais cadastrados.')
         return
 
-    listarAnimais(lista)
+    listarAnimais(listaAnimais, listaClientes)
     while True:
 
         indice = input('Digite o código (Id) do animal que deseja atualizar: ')
@@ -180,45 +227,68 @@ def atualizarAnimais(lista):
             indice = int(indice) 
             posicao = -1
 
-            for i in range(len(lista)):
-                if lista[i].IndiceAnimal == indice:
+            for i in range(len(listaAnimais)):
+                if listaAnimais[i].IDAnimal == indice:
                     posicao = i
+                    break
 
             if posicao != -1:
-                animalSelecionado = lista[posicao]
+                animalSelecionado = listaAnimais[posicao]
 
                 separador()
 
                 while True:
                     print(f'Nome: {animalSelecionado.NomeAnimal}')
-                    especie = animalSelecionado.EspecieAnimal
-                    idade = animalSelecionado.IdadeAnimal
-                    print(f'Especie: {especie}')
-                    print(f'Idade: {idade} anos')
+                    print(f'Especie: {animalSelecionado.EspecieAnimal}')
+                    print(f'Idade: {animalSelecionado.IdadeAnimal} anos')
+                    separador()
+
                     print('Digite oque deseja alterar.')
-                    print('1- Nome.\n2- Idade.\n0- Voltar')
-                    opcao = input('Digite a opção: ')
+                    print(
+                        '1- Nome.' 
+                        '\n2- Idade.' 
+                        '\n3-Troca de Dono' 
+                        '\n0- Voltar'
+                    )
+                    opcao = input('Digite a opção: ').strip()
                     if opcao == '1':
                         animalSelecionado.NomeAnimal = solicitarNomeAnimal()
-                        salvarAnimais(lista)
+                        salvarAnimais(listaAnimais)
                         print('Nome do animal atualizado com sucesso.')
                         separador()
                         return
 
                     elif opcao == '2':
                         animalSelecionado.IdadeAnimal = solicitarIdadeAnimal()
-                        salvarAnimais(lista)
+                        salvarAnimais(listaAnimais, arquivo)
                         print('Idade do animal atualizado com sucesso.')
                         separador()
                         return
+                    elif opcao == '3':
+                        if not listaClientes:
+                            print('Nenhum cliente cadastrado para realização de troca!')
+                            return
+                        Clientes.listarClientes(listaClientes)
+                        while True:
+                            novoDono = input('Digite o id do novo dono: ').strip()
+                            if novoDono.isdigit():
+                                idNovo = int(novoDono) - 1
+                                if 0 <= idNovo < len(listaClientes):
+                                    animalSelecionado.IDCliente = listaClientes[idNovo].IDCliente
+                                    salvarAnimais(listaClientes, arquivo)
+                                    print('Dono do animal atualizado com sucesso!')
+                                    return
+                                else:
+                                    print('Cliente não encontrado!')
+                            else:
+                                print('Digite apenas numeros!')
 
                     elif opcao == '0':
                         print('Voltando.')
                         return
                 
                     else:
-                        print('Opção inválida. Digite um Animal válido.')
-                
+                        print('Opção inválida. Digite um opção válida.')
 
             else:
                 print('ID invalido. Digite um ID válido.')
@@ -230,8 +300,7 @@ def atualizarAnimais(lista):
         else:
             print('Digite apenas números.')
             print(50*'-') 
-        salvarAnimais() 
-
+        
 ###########################################
 
 def solicitarNomeAnimal():
