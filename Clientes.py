@@ -74,15 +74,14 @@ def atualizarClientes(lista, arquivo):
     if len(lista) == 0:
         print('Sem clientes cadastrados.')
         return
-
     listarClientes(lista)
+
     separador()
     while True:
 
         indice = input('Digite o número do cliente quedeseja atualizar: ')
         if indice.isdigit():
-            indice = int(indice) 
-            indice -= 1
+            indice = int(indice) - 1
 
             if 0 <= indice < len(lista):
                 clienteSelecionado = lista[indice]
@@ -161,11 +160,11 @@ def deletarCliente(lista, arquivo):
         return
     listarClientes(lista)
 
+    separador()
     while True:
         indice = input('Digite o número do cliente que deseja excluir: ')
         if indice.isdigit():
-            indice = int(indice)
-            indice -= 1
+            indice = int(indice) - 1
 
             if 0 <= indice < len(lista):
                 clienteSelecionado = lista[indice]
@@ -178,7 +177,7 @@ def deletarCliente(lista, arquivo):
                     parte1 = telefone[2:7]
                     parte2 = telefone[7:]
                     print(f'Telefone: ({ddd}) {parte1}-{parte2}')
-                    print(f'\n{25*'=-'}\n')
+                    print(f'\n{25*"=-"}\n')
                     
                     print('###--Confirme--###')
                     print('Deseja mesmo excluir esse cliente?')
@@ -203,8 +202,6 @@ def deletarCliente(lista, arquivo):
             else:
                 print('Cliente não encontrado!')
                 print(50*'-')
-
-
 
         elif indice.strip() == '':
             print('Este campo não pode ficar vazio.')    

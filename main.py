@@ -12,7 +12,7 @@ try:
 except json.JSONDecodeError:
     clientes = None
     print('AVISO: Arquivo de clientes vazio ou corrompido!')
-    print('O gerenciamente de clientes ficará indiponível!')
+    print('O gerenciamente de clientes ficará indisponível!')
     separador()
 
 try:
@@ -22,6 +22,14 @@ except json.JSONDecodeError:
     produtos = None
     print('AVISO: Arquivo de produtos vazio ou corrompido!')
     print('O gerenciamento de produtos ficará indisponível!')
+
+try:
+    movimentacoes = Produtos.carregarMovimentacao('Dados/movimentacoes.json')
+
+except json.JSONDecodeError:
+     movimentacoes = None
+     print('AVISO: Arquivo de movimentações vazio ou corrompido!')
+     print('Registrar vendas e estoque ficará indisponível')
 
 while True:
     print('####----SISTEMA PETSHOP----####')
@@ -144,6 +152,9 @@ while True:
                         '\n2- Listar produtos.'
                         '\n3- Quantidade de Prdutos cadastrados.'
                         '\n4- Alterar produto.'
+                        '\n5- Excluir produto.'
+                        '\n6- Registrar uma venda.'
+                        '\n7- Adicionar estoque.'
                         '\n0- Voltar ao menu inicial.'
                     )
                     separador()
@@ -170,7 +181,24 @@ while True:
                     elif OpcaoMenuProduto == '4':
                         Produtos.atualizarProduto(produtos, 'Dados/produtos.json')
                         separador()
-        
+
+                    elif OpcaoMenuProduto == '5':
+                         Produtos.deletarProduto(produtos, 'Dados/produtos.json')
+                         separador()
+
+                    elif OpcaoMenuProduto == '6':
+                        if movimentacoes is None:
+                            print('Não está disponível!\nVerifique o arquivo Dados/movimentacoes.json!')
+                            separador()
+                        
+                        else:
+                            Produtos.registraVenda(produtos, 'Dados/produtos.json', movimentacoes, 'Dados/movimentacoes.json')        
+                            separador()
+
+                    elif OpcaoMenuProduto == '7':
+                         Produtos.adiconarEstoque(produtos, 'Dados/produtos.json', movimentacoes, 'Dados/movimentacoes.json')
+                         separador()
+
                     elif OpcaoMenuProduto == '0':
                         print('Voltando!')
                         separador()

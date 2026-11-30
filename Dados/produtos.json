@@ -1,0 +1,26 @@
+[
+    {
+        "IDProduto": 1,
+        "NomeProduto": "Condicionador",
+        "CategoriaProduto": "Higiene",
+        "ValorProduto": 21.0,
+        "EstoqueAtual": 50,
+        "EstoqueMinimo": 10
+    },
+    {
+        "IDProduto": 3,
+        "NomeProduto": "Bolinha",
+        "CategoriaProduto": "Brinquedo",
+        "ValorProduto": 5.0,
+        "EstoqueAtual": 28,
+        "EstoqueMinimo": 5
+    },
+    {
+        "IDProduto": 4,
+        "NomeProduto": "Osso de roer",
+        "CategoriaProduto": "Alimento/Brinquedo",
+        "ValorProduto": 18.3,
+        "EstoqueAtual": 35,
+        "EstoqueMinimo": 5
+    }
+]
