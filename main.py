@@ -215,7 +215,7 @@ while True:
                          separador()
 
                     elif OpcaoMenuProduto == '6':
-                        if Movimentacoes is None:
+                        if movimentacoes is None:
                             print('Não está disponível!\nVerifique o arquivo Dados/movimentacoes.json!')
                             separador()
                         
