@@ -31,7 +31,7 @@ def cadastroAnimais(listaAnimais,listaCliente):
     separador()    
     while True:
         escolha = input('Digite o numero do cliente/dono do animal (ou 0 para voltar): ')
-        if escolha == 0:
+        if escolha == '0':
             print('Voltando!')
             return
         elif escolha.isdigit():
@@ -52,7 +52,7 @@ def cadastroAnimais(listaAnimais,listaCliente):
         #cadastro nome do animal
         nome = input('Digite o nome do animal, ou "0" para retornar ao menu: ').strip().lower()
 
-        if nome == 0:
+        if nome == '0':
             print('Voltando!')
             return
         elif nome:
@@ -87,7 +87,7 @@ def encontrarIDAnimal(lista):
     maiorID = 0
     for animal in lista:
         if animal.IDAnimal > maiorID:
-            maiorID - animal.IDAnimal
+            maiorID = animal.IDAnimal
     return maiorID + 1
 
         
@@ -108,11 +108,11 @@ def listarAnimais(listaAnimais, listaCliente):
                         break
 
 
-        print(
-            f'Animal {i + 1}. Nome: {listaAnimais[i].NomeAnimal}'
-            f'Especie: {listaAnimais[i].EspecieAnimal}'
-            f'Idade: {listaAnimais[i].IdadeAnimal} anos'
-        )
+            print(
+                f'Animal {i + 1}. Nome: {listaAnimais[i].NomeAnimal}'
+                f'Especie: {listaAnimais[i].EspecieAnimal}'
+                f'Idade: {listaAnimais[i].IdadeAnimal} anos'
+            )
 
 ###########################################
 # Contar animais
