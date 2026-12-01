@@ -17,6 +17,15 @@ except json.JSONDecodeError:
     separador()
 
 try:
+    animais = Animais.carregarAnimais('Dados/animais.json')
+
+except json.JSONDecodeError:
+    animais = None
+    print('AVISO: Arquivo de animais vazio ou corrompido!')
+    print('O gerenciamento de animais ficará indisponível!')
+    separador()
+
+try:
     produtos = Produtos.carregarProdutos('Dados/produtos.json')
 
 except json.JSONDecodeError:
@@ -34,7 +43,6 @@ except json.JSONDecodeError:
     print('Registrar vendas e estoque ficará indisponível')
     separador()
 
-clientes = Clientes.carregarClientes()
 while True:
     print('####----SISTEMA PETSHOP----####')
     print(
@@ -124,29 +132,29 @@ while True:
                 OpcaoMenuAnimais = input('Digite a opção: ').strip()
                 separador()
                 if OpcaoMenuAnimais == '1':
-                        if Clientes is None:
+                        if clientes is None:
                             print('Gerenciamento de clientes indisponível. Não é possível vincular um dono.')
                         else:
-                            registro = Animais.cadastroAnimais(Animais, Clientes)
+                            registro = Animais.cadastroAnimais(animais, clientes)
                         if registro:
-                            Animais.append(registro)
-                            Animais.salvarAnimais(Animais, 'Dados/animais.json')
+                            animais.append(registro)
+                            Animais.salvarAnimais(animais, 'Dados/animais.json')
                             separador()
                             
                 elif OpcaoMenuAnimais == '2':
-                        Animais.listarAnimais(Animais, Clientes)
+                        Animais.listarAnimais(animais, clientes)
                         separador()
 
                 elif OpcaoMenuAnimais == '3':
-                        Animais.contarAnimais(Animais)
+                        Animais.contarAnimais(animais)
                         separador()
 
                 elif OpcaoMenuAnimais == '4':
-                    Animais.atualizarAnimais(Animais, clientes, 'Dados/animais.json')
+                    Animais.atualizarAnimais(animais, clientes, 'Dados/animais.json')
                     separador()
 
                 elif OpcaoMenuAnimais == '5':
-                    Animais.deletarAnimal(Animais, clientes, 'Dados/animais.json')
+                    Animais.deletarAnimal(animais, clientes, 'Dados/animais.json')
                     separador()
                             
                 elif OpcaoMenuAnimais == '0': 
