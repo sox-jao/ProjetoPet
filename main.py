@@ -36,7 +36,7 @@ except json.JSONDecodeError:
 
 try:
     movimentacoes = Produtos.carregarMovimentacao('Dados/movimentacoes.json')
-
+    separador()
 except json.JSONDecodeError:
     movimentacoes = None
     print('AVISO: Arquivo de movimentações vazio ou corrompido!')
@@ -84,7 +84,6 @@ while True:
                     cliente = Clientes.registrarCliente(clientes)
                     clientes.append(cliente)
                     Clientes.salvarClientes(clientes, 'Dados/clientes.json')
-                    separador()
                 
                 elif OpcaoMenuCliente == '2':
                     Clientes.listarClientes(clientes)
@@ -192,26 +191,26 @@ while True:
                     separador()
 
                     if OpcaoMenuProduto == '1':
-                        produto = Produtos.registrarProduto(Produtos)
-                        Produtos.append(produto)
-                        Produtos.salvarProduto(Produtos, 'Dados/produtos.json')
+                        produto = Produtos.registrarProduto(produtos)
+                        produtos.append(produto)
+                        Produtos.salvarProduto(produtos, 'Dados/produtos.json')
                         separador()
 
 
                     elif OpcaoMenuProduto == '2':
-                        Produtos.listarProdutos(Produtos)
+                        Produtos.listarProdutos(produtos)
                         separador()    
 
                     elif OpcaoMenuProduto == '3':
-                        Produtos.contarProdutos(Produtos)
+                        Produtos.contarProdutos(produtos)
                         separador()
         
                     elif OpcaoMenuProduto == '4':
-                        Produtos.atualizarProduto(Produtos, 'Dados/produtos.json')
+                        Produtos.atualizarProduto(produtos, 'Dados/produtos.json')
                         separador()
 
                     elif OpcaoMenuProduto == '5':
-                         Produtos.deletarProduto(Produtos, 'Dados/produtos.json')
+                         Produtos.deletarProduto(produtos, 'Dados/produtos.json')
                          separador()
 
                     elif OpcaoMenuProduto == '6':
@@ -242,7 +241,7 @@ while True:
         
             print(
                 '####----Relatórios----####'
-                '\n1- Relatório de faturamento por período.'
+                '\n1- Relatório de faturamento total por período.'
                 '\n2- Relatório de quantidade de vendas por período.'
                 '\n3- Relatório de produtos vendidos por período.'
                 '\n4- Relatório de estoque por período.'

@@ -78,6 +78,7 @@ def cadastroAnimais(listaAnimais,listaCliente):
             break
         else: 
             print('Digite apenas numeros!')
+    separador()
     print(f'Animal {registro.NomeAnimal} registrado com sucesso! ID:{registro.IDAnimal}')
     return registro
 
@@ -109,16 +110,15 @@ def listarAnimais(listaAnimais, listaCliente):
 
 
             print(
-                f'Animal {i + 1}. Nome: {listaAnimais[i].NomeAnimal}'
-                f'Especie: {listaAnimais[i].EspecieAnimal}'
-                f'Idade: {listaAnimais[i].IdadeAnimal} anos'
+                f'Animal {i + 1}. \n Nome: {listaAnimais[i].NomeAnimal}'
+                f'\n Especie: {listaAnimais[i].EspecieAnimal}'
+                f'\n Idade: {listaAnimais[i].IdadeAnimal} anos\n'
             )
 
 ###########################################
 # Contar animais
 def contarAnimais(lista):
-    print(len(lista))
-    print('Total de animais cadastrados!')
+    print(f'Total de animais cadastrados: {len(lista)}')
 
 ###########################################
 # Carregar e salvar animais
@@ -130,7 +130,6 @@ def carregarAnimais(lista):
     
     except FileNotFoundError:
         print('Arquivo animais.json não encontrado! Iniciando com uma lista vazia.')
-        separador()
         return []
     
     except json.JSONDecodeError as erro:
@@ -156,7 +155,7 @@ def deletarAnimal(listaAnimais, listaCliente, arquivo):
     
 
     while True:
-        indice = input('Digite o codigo(Id) do Animal que deseja excluir: ')
+        indice = input('Digite o número do animal que deseja atualizar: ')
         if indice.isdigit():
             indice = int(indice)
             posicao = -1
@@ -185,6 +184,7 @@ def deletarAnimal(listaAnimais, listaCliente, arquivo):
                     if opcao == '1':
                         listaAnimais.pop(posicao)
                         salvarAnimais(listaAnimais, arquivo)
+                        separador()
                         print(f'Animal {animalSelecionado.NomeAnimal} excluido com sucesso.')
                         return
                         
@@ -198,7 +198,7 @@ def deletarAnimal(listaAnimais, listaCliente, arquivo):
                     else:
                         print('Opção inválida. Digite um opção válida.')
             else:
-                print('ID invalido. Digite um ID válido.')
+                print('Opção inválida. Digite uma opção válida.')
 
         elif indice == '':
             print('Este campo não pode ficar vazio.')    
@@ -219,7 +219,7 @@ def atualizarAnimais(listaAnimais, listaCliente, arquivo):
     listarAnimais(listaAnimais, listaCliente)
     while True:
 
-        indice = input('Digite o código (Id) do animal que deseja atualizar: ')
+        indice = input('Digite o número do animal que deseja atualizar: ')
         if indice.isdigit():
             indice = int(indice) 
             posicao = -1
@@ -244,7 +244,7 @@ def atualizarAnimais(listaAnimais, listaCliente, arquivo):
                     print(
                         '1- Nome.' 
                         '\n2- Idade.' 
-                        '\n3-Troca de Dono' 
+                        '\n3- Troca de Dono' 
                         '\n0- Voltar'
                     )
                     opcao = input('Digite a opção: ').strip()
@@ -288,7 +288,7 @@ def atualizarAnimais(listaAnimais, listaCliente, arquivo):
                         print('Opção inválida. Digite um opção válida.')
 
             else:
-                print('ID invalido. Digite um ID válido.')
+                print('Opção inválida. Digite uma opção válida.')
 
         elif indice.strip() == '':
             print('Este campo não pode ficar vazio.')

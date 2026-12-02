@@ -30,7 +30,9 @@ def registrarCliente(lista):
     
     id = encontrarIDCliente(lista)
     registro.IDCliente = id
+    separador()
     print(f'Cliente: {registro.NomeCliente} registrado com sucesso!\nID: {id}')
+    separador()
     
     return registro
     
@@ -57,7 +59,6 @@ def carregarClientes(lista):
 
     except FileNotFoundError:
         print('Arquivo clientes.json não encontrado! Iniciando com uma lista vazia.')
-        separador()
         return []
 
     except json.JSONDecodeError as erro:

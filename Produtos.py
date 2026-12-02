@@ -149,7 +149,6 @@ def carregarProdutos(lista):
 
     except json.JSONDecodeError as erro:
         print(f'Erro ao interpretar o JSON: {erro}')
-        separador()
         raise
 
 def salvarProduto(lista, arquivo):
@@ -187,7 +186,7 @@ def atualizarProduto(lista, arquivo):
                     print(
                         f'Produto: {produtoSelecionado.NomeProduto}'
                         f'\nCategoria: {produtoSelecionado.CategoriaProduto}'
-                        f'\nValor: R${produtoSelecionado.ValorProduto}'
+                        f'\nValor: R${produtoSelecionado.ValorProduto:.2f}'
                         f'\nEstoque: {produtoSelecionado.EstoqueAtual}'
                         f'\nEstoque minímo: {produtoSelecionado.EstoqueMinimo}'
                         )
@@ -323,7 +322,7 @@ def deletarProduto(lista, arquivo):
         print('Sem produtos cadastrados.')
         return
     listarProdutos(lista)
-
+    separador()
     while True:
         indice = input('Digite o número do produto que deseja excluir: ')
         if indice.isdigit():
@@ -445,7 +444,8 @@ def registraVenda(lista, arquivo, listaMovimentacao, arquivoMovimentacao):
 
                                     salvarProduto(lista, arquivo)
                                     salvarMovimentacoes(listaMovimentacao, arquivoMovimentacao)
-
+                                    
+                                    separador()
                                     print(
                                         f'Venda cadastrada com sucesso.'
                                         f'\nQuantidade vendida: {venda}'  
@@ -500,7 +500,6 @@ def carregarMovimentacao(lista):
 
     except FileNotFoundError:
         print('Arquivo movimentacao.json não encontrado! Iniciando com uma lista vazia.')
-        separador()
         return []
 
     except json.JSONDecodeError as erro:
@@ -544,6 +543,9 @@ def adiconarEstoque(lista, arquivo, listaMovimentacao, arquivoMovimentacao):
                         f'Produto: {produtoSelecionado.NomeProduto}'
                         f'\nEstoque: {produtoSelecionado.EstoqueAtual}'                        
                     )
+                    
+                    separador()
+                    
                     print('###--Confirme--###')
                     print('É esse produto que deseja atualizar o estoque?')
                     print('1- SIM\n2- NÃO, escolher outro produto\n0- Voltar\n')

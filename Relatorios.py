@@ -79,16 +79,18 @@ def produtosVendidos(listaProdutos, listaMovimentacoes):
 
     for produto in listaProdutos:
         totalVendas = 0
+        faturamentoTotalProduto = 0
         for movimentacao in datasFiltrados:
             if produto.IDProduto == movimentacao.IDProduto:
 
                 if movimentacao.TipoMovimentacao == 'Venda':
                     totalVendas += movimentacao.Quantidade
+                    faturamentoTotalProduto += movimentacao.ValorTotal
 
         print(
             f'Produto: {produto.NomeProduto}'
             f'\nTotal de vendas: {totalVendas}'
-        )
+            f'\nFaturamento total com produto: R${faturamentoTotalProduto:.2f}')
         print(f"\n{25*'-='}")
 
 def relatorioEstoque(lista):
@@ -132,7 +134,6 @@ def relatorioHistorico(listaProdutos, listaMovimentacoes):
                     f'\nQuantidade: {movimentacao.Quantidade}'
                     f'\nData: {movimentacao.Data}'
                 )
-                separador()
 
 def historicoTotal(listaProdutos, listaMovimentacoes):
     produto = listaProdutos
@@ -145,6 +146,5 @@ def historicoTotal(listaProdutos, listaMovimentacoes):
                     f'\nProduto: {produto.NomeProduto}'
                     f'\nTipo: {movimentacao.TipoMovimentacao}'
                     f'\nQuantidade: {movimentacao.Quantidade}'
-                    f'\nData: {movimentacao.Data}'
+                    f'\nData: {movimentacao.Data}\n'
                 )
-                separador()
